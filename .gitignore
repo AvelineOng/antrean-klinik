@@ -1,0 +1,23 @@
+# Environment & Secrets
+.env
+*.env.local
+*.env.production
+
+# Archives & Build Artifacts
+*.zip
+*.tar.gz
+*.rar
+
+# Local temp / scratch / logs / db files
+scratch/
+*.sqlite
+*.db
+*.log
+/public/uploads/debt_proofs/*
+!/public/uploads/debt_proofs/index.html
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

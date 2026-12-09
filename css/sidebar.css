@@ -1,0 +1,1077 @@
+/* ============================================================
+   Left Sidebar & Responsive App Shell (Logged-in Views)
+   ============================================================ */
+
+html, body {
+    max-width: 100vw;
+    overflow-x: clip;
+}
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100vw;
+    background: #f8fafc;
+    position: relative;
+}
+
+.sidebar {
+    width: 268px;
+    min-width: 268px;
+    max-width: 268px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 60;
+    box-shadow: 2px 0 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+/* Desktop Collapsed Sidebar Mode */
+@media (min-width: 993px) {
+    .main-wrapper {
+        margin-left: 268px;
+        transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .app-shell.sidebar-collapsed .sidebar {
+        transform: translateX(-268px) !important;
+        margin-left: 0 !important;
+        border-right: none !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        visibility: hidden !important;
+    }
+
+    .app-shell.sidebar-collapsed .main-wrapper {
+        margin-left: 0 !important;
+    }
+}
+
+/* Instant initial state to prevent flash of expanded sidebar on reload */
+.sidebar-initially-collapsed .app-shell .sidebar {
+    transform: translateX(-268px) !important;
+    margin-left: 0 !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+    transition: none !important;
+}
+
+.sidebar-initially-collapsed .app-shell .main-wrapper {
+    margin-left: 0 !important;
+    transition: none !important;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.15rem 1rem 0.95rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.sidebar-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #0f172a;
+    min-width: 0;
+}
+
+.sidebar-brand-logo {
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #059669;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    flex-shrink: 0;
+}
+
+.sidebar-brand-title {
+    font-weight: 800;
+    font-size: 0.98rem;
+    line-height: 1.25;
+    color: #0f172a;
+}
+
+.sidebar-brand-subtitle {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #059669;
+    margin-top: 0.1rem;
+}
+
+.sidebar-close-btn {
+    display: none !important;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+.sidebar-close-btn:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+@media (max-width: 992px) {
+    .sidebar.open .sidebar-close-btn {
+        display: inline-flex !important;
+    }
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0.9rem 0.85rem 0.6rem;
+    padding: 0.75rem 0.85rem;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+}
+
+.sidebar-user-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-user-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.sidebar-user-name {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-user-role {
+    display: inline-block;
+    margin-top: 0.15rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #047857;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.sidebar-section-label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    padding: 0.5rem 0.95rem 0.25rem;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.25rem 0.75rem 1rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    margin: 0;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.68rem 0.85rem;
+    border-radius: 10px;
+    transition: all 0.18s ease;
+    width: 100%;
+}
+
+.sidebar .nav-link:hover {
+    color: #059669;
+    background: #f0fdf4;
+}
+
+.sidebar .nav-link.active {
+    color: #047857;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #059669;
+}
+
+.sidebar-footer {
+    padding: 0.85rem 0.85rem 1rem;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: #ffffff;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(2px);
+    z-index: 110;
+}
+
+.sidebar-backdrop.open {
+    display: block;
+}
+
+.main-wrapper {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    margin-left: 268px;
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 5.5rem;
+}
+
+.main-wrapper .container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+}
+
+/* Reset inner container inside main-content to prevent double padding & horizontal overflow */
+.main-content .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Universal App Topbar & Mobile Topbar */
+.app-topbar,
+.mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0 1.25rem;
+    height: 58px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+.app-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.sidebar-toggle-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.sidebar-toggle-btn:hover {
+    background: #ecfdf5;
+    border-color: #059669;
+    color: #047857;
+    transform: scale(1.04);
+}
+
+/* Public Landing Page Navbar: Toggle is completely hidden on desktop */
+@media (min-width: 993px) {
+    .navbar .mobile-nav-toggle,
+    #mobileNavToggle {
+        display: none !important;
+    }
+}
+
+.app-shell.sidebar-collapsed .sidebar-toggle-btn {
+    background: #ecfdf5;
+    border-color: #059669;
+    color: #047857;
+}
+
+.app-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: #0f172a;
+    min-width: 0;
+}
+
+.app-topbar-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #059669;
+    flex-shrink: 0;
+}
+
+.app-topbar-brand-text {
+    min-width: 0;
+}
+
+.app-topbar-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #0f172a;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-topbar-subtitle {
+    font-size: 0.72rem;
+    color: #059669;
+    font-weight: 600;
+}
+
+.app-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+.app-topbar-role-badge,
+.mobile-role-pill {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #047857;
+    border: 1px solid #bbf7d0;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+}
+
+.app-topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: #334155;
+    font-weight: 700;
+}
+
+.app-topbar-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+}
+
+.app-topbar-username {
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-topbar-tv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.65rem;
+    border-radius: 7px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0284c7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.app-topbar-tv-link:hover {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.app-topbar-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.65rem;
+    border-radius: 7px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #e11d48;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.app-topbar-logout-btn:hover {
+    background: #ffe4e6;
+    color: #be123c;
+}
+
+/* Patient ticket card grid shared cleanly across layouts */
+.patient-ticket-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* Ensure cards & tables shrink cleanly inside flex main-wrapper */
+.card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Patient live search combobox dropdown in cashier */
+.patient-selector-card {
+    overflow: visible !important;
+    position: relative !important;
+    z-index: 50 !important;
+}
+
+.patient-search-combobox {
+    position: relative !important;
+    z-index: 60 !important;
+}
+
+.patient-search-dropdown {
+    position: absolute !important;
+    top: calc(100% + 6px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: #ffffff !important;
+    border: 2px solid #059669 !important;
+    border-radius: 10px !important;
+    max-height: 320px !important;
+    overflow-y: auto !important;
+    z-index: 9999 !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+.patient-dropdown-item {
+    transition: background 0.12s ease;
+}
+
+.patient-dropdown-item:hover {
+    background: #f0fdf4 !important;
+}
+
+/* Clinical Patient Live Search Combobox in Dokter, Fisio, & Medical Records */
+.clinical-topbar-card {
+    overflow: visible !important;
+    position: relative !important;
+    z-index: 50 !important;
+}
+
+.clinical-patient-combobox {
+    position: relative !important;
+    z-index: 60 !important;
+}
+
+.clinical-patient-dropdown {
+    position: absolute !important;
+    top: calc(100% + 5px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    min-width: 320px !important;
+    background: #ffffff !important;
+    border: 2px solid #059669 !important;
+    border-radius: 10px !important;
+    max-height: 380px !important;
+    overflow-y: auto !important;
+    z-index: 9999 !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.22), 0 10px 10px -5px rgba(0, 0, 0, 0.08) !important;
+}
+
+.clinical-search-item {
+    transition: background 0.12s ease;
+}
+
+.clinical-search-item:hover {
+    background: #f0fdf4 !important;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive Grid Layouts for Cashier, Deposit, & Receptionist */
+.cashier-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.deposit-grid-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+@media (max-width: 1080px) {
+    .cashier-grid-layout,
+    .deposit-grid-layout,
+    .receptionist-grid-layout {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .cashier-grid-layout > div,
+    .deposit-grid-layout > div,
+    .receptionist-grid-layout > div {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        margin-bottom: 1.25rem !important;
+    }
+
+    .cashier-sticky-card {
+        position: static !important;
+    }
+}
+
+/* Receptionist & Cashier Responsive Components */
+.header-action-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.patient-select-row {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.patient-info-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.patient-info-deposit {
+    text-align: right;
+}
+
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.quick-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    width: 100%;
+}
+
+.quick-service-chip {
+    font-size: 0.78rem !important;
+    padding: 0.35rem 0.65rem !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    white-space: normal !important;
+    text-align: left !important;
+    line-height: 1.3 !important;
+    max-width: 100%;
+}
+
+.payment-methods-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+}
+
+.quick-amount-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.walkin-checkin-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+    max-width: 480px;
+    width: 100%;
+}
+
+.filter-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;
+    gap: 0.75rem;
+    align-items: end;
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        max-width: 85vw;
+        height: 100dvh;
+        transform: translateX(-100%);
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 120;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+    }
+
+    .sidebar-close-btn {
+        display: flex !important;
+    }
+
+    .desktop-collapse-icon {
+        display: none !important;
+    }
+
+    .mobile-close-icon {
+        display: inline-block !important;
+    }
+
+    .app-topbar-subtitle {
+        display: none;
+    }
+
+    .main-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .main-wrapper .container {
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .patient-ticket-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem;
+    }
+
+    .card-header {
+        flex-wrap: wrap;
+        gap: 0.65rem;
+    }
+
+    .modal-card {
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-topbar,
+    .mobile-topbar {
+        padding: 0 0.5rem !important;
+        height: 52px !important;
+        gap: 0.35rem !important;
+    }
+
+    .app-topbar-left {
+        gap: 0.45rem !important;
+        min-width: 0 !important;
+        flex: 1 1 auto;
+    }
+
+    .sidebar-toggle-btn {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 1.15rem !important;
+        flex-shrink: 0;
+    }
+
+    .app-topbar-brand {
+        gap: 0.45rem !important;
+        min-width: 0 !important;
+    }
+
+    .app-topbar-brand-text {
+        min-width: 0 !important;
+    }
+
+    .app-topbar-logo {
+        width: 2rem !important;
+        height: 2rem !important;
+        flex-shrink: 0;
+    }
+
+    .app-topbar-title {
+        font-size: 0.82rem !important;
+        max-width: 120px !important;
+        line-height: 1.15;
+    }
+
+    .app-topbar-subtitle {
+        display: none !important;
+    }
+
+    .app-topbar-right {
+        gap: 0.35rem !important;
+        flex-shrink: 0;
+    }
+
+    .app-topbar-tv-link {
+        display: none !important;
+    }
+
+    .app-topbar-role-badge,
+    .mobile-role-pill {
+        font-size: 0.62rem !important;
+        padding: 0.15rem 0.4rem !important;
+        letter-spacing: 0 !important;
+        max-width: 85px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .app-topbar-user {
+        margin: 0 !important;
+    }
+
+    .app-topbar-avatar {
+        width: 1.85rem !important;
+        height: 1.85rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    .app-topbar-username {
+        display: none !important;
+    }
+
+    .app-topbar-logout-btn {
+        padding: 0.28rem 0.5rem !important;
+        font-size: 0.8rem !important;
+        border-radius: 6px !important;
+        gap: 0 !important;
+    }
+
+    .app-topbar-logout-text {
+        display: none !important;
+    }
+
+    .main-wrapper .container {
+        padding: 0 0.5rem !important;
+    }
+
+    .card-body {
+        padding: 0.85rem !important;
+    }
+
+    h1 {
+        font-size: 1.25rem !important;
+        line-height: 1.25;
+    }
+
+    .header-action-group {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.45rem !important;
+    }
+
+    .header-action-group .btn {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 0.5rem 0.85rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    .patient-select-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.5rem !important;
+    }
+
+    .patient-select-row select,
+    .patient-select-row .btn,
+    .form-control,
+    select.form-control {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        text-overflow: ellipsis;
+    }
+
+    .patient-info-inner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.65rem !important;
+    }
+
+    .patient-info-inner > div {
+        width: 100% !important;
+        text-align: left !important;
+    }
+
+    .patient-info-deposit {
+        text-align: left !important;
+        padding-top: 0.65rem !important;
+        border-top: 1px dashed #cbd5e1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.25rem !important;
+    }
+
+    .card-header-flex {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.65rem !important;
+    }
+
+    .card-header-flex > div,
+    .card-header-flex .btn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    .card {
+        padding: 0.85rem !important;
+    }
+
+    .payment-methods-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .walkin-checkin-form {
+        flex-direction: column !important;
+        max-width: 100% !important;
+    }
+
+    .walkin-checkin-form > div,
+    .walkin-checkin-form button {
+        width: 100% !important;
+    }
+
+    .filter-grid-layout {
+        grid-template-columns: 1fr !important;
+        gap: 0.65rem !important;
+    }
+
+    .filter-grid-layout > div,
+    .filter-grid-layout .btn {
+        width: 100% !important;
+    }
+
+    #itemsTable {
+        min-width: 480px;
+    }
+
+    .wa-widget {
+        width: calc(100vw - 24px) !important;
+        right: 12px !important;
+        bottom: 12px !important;
+        max-height: 80vh !important;
+    }
+
+    .wa-floating-btn {
+        bottom: 16px !important;
+        right: 16px !important;
+    }
+}
+
+/* ============================================================
+   Clinical Medical Records Layouts (Dokter Akupunktur & Fisio)
+   ============================================================ */
+.clinical-layout-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.clinical-patient-scroll {
+    max-height: 440px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.clinical-patient-item {
+    display: block;
+    text-decoration: none;
+    padding: 0.72rem 0.85rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    transition: all 0.15s ease;
+}
+
+.clinical-patient-item:hover {
+    border-color: #059669;
+    background: #f0fdf4;
+}
+
+.clinical-patient-item.active {
+    border-color: #059669;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    box-shadow: inset 3px 0 0 #059669;
+}
+
+.modality-check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.5rem;
+}
+
+.modality-check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modality-check-item input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #059669;
+    flex-shrink: 0;
+}
+
+.clinical-record-card {
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #059669;
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    background: #ffffff;
+}
+
+.clinical-record-card.physio-card {
+    border-left-color: #0284c7;
+}
+
+@media (max-width: 1100px) {
+    .clinical-layout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .clinical-patient-scroll {
+        max-height: 260px;
+    }
+}
+
+

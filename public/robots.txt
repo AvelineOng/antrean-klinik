@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /doctor/
+Disallow: /physio/
+Disallow: /asisten/
+Disallow: /receptionist/
+Disallow: /cashier/
+Disallow: /patient/
+
+Sitemap: https://rinjaniakupukturdanfisiomalang.com/sitemap.xml
